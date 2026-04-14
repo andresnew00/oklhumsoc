@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oklahoma Humane Society – Join the Pack</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rust: #C8440A;
+    --rust-dark: #9E3307;
+    --cream: #FAF6EE;
+    --warm-white: #FFFDF9;
+    --charcoal: #1E1A17;
+    --warm-gray: #6B6056;
+    --sand: #E8DCCA;
+    --gold: #D4A030;
+    --teal: #1A6B6B;
+    --teal-light: #2A8A8A;
+    --section-bg: #F4EDE0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,246,238,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--sand);
+    padding: 0.9rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 0.75rem;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: var(--rust);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--charcoal);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .logo-text span { display: block; font-size: 0.7rem; font-family: 'DM Sans', sans-serif; font-weight: 400; color: var(--warm-gray); letter-spacing: 0.08em; text-transform: uppercase; }
+  nav a {
+    text-decoration: none; color: var(--warm-gray); font-size: 0.9rem;
+    margin-left: 1.5rem; font-weight: 500; transition: color 0.2s;
+  }
+  nav a:hover { color: var(--rust); }
+  .nav-cta {
+    background: var(--rust) !important;
+    color: white !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--rust-dark) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--charcoal);
+    background-image:
+      linear-gradient(to bottom, rgba(30,26,23,0.5) 0%, rgba(30,26,23,0.7) 60%, rgba(30,26,23,0.92) 100%),
+      url('https://images.unsplash.com/photo-1601979031925-424e53b6caaa?w=1400&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex; align-items: center;
+    padding: 7rem 2rem 5rem;
+    position: relative;
+  }
+  .hero-content {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--rust);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    font-weight: 900;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.82);
+    max-width: 580px;
+    margin: 0 auto 2rem;
+    font-weight: 300;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--rust);
+    color: white;
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(200,68,10,0.4);
+  }
+  .btn-primary:hover {
+    background: var(--rust-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(200,68,10,0.5);
+  }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem;
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .hero-stat span {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  /* VSL placeholder */
+  .vsl-wrap {
+    background: var(--section-bg);
+    padding: 3.5rem 2rem;
+    text-align: center;
+  }
+  .vsl-box {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--charcoal);
+    border-radius: 16px;
+    aspect-ratio: 16/9;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .vsl-box::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(200,68,10,0.15), transparent);
+  }
+  .vsl-placeholder {
+    text-align: center; color: rgba(255,255,255,0.7); z-index: 1;
+  }
+  .vsl-placeholder .play-btn {
+    width: 70px; height: 70px;
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.5rem;
+    padding-left: 6px;
+  }
+  .vsl-placeholder p { font-size: 0.85rem; opacity: 0.6; }
+
+  /* PAIN */
+  .pain {
+    background: var(--charcoal);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  .pain .section-label {
+    color: var(--rust);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .pain h2 {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    max-width: 640px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.25;
+  }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .pain-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .pain-card.visible { opacity: 1; transform: translateY(0); }
+  .pain-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .pain-card h3 { color: white; font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .pain-card p { color: rgba(255,255,255,0.55); font-size: 0.88rem; }
+
+  /* WHY US */
+  .why-us {
+    background: var(--cream);
+    padding: 5rem 2rem;
+  }
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-label {
+    color: var(--rust);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--charcoal);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .mission-text {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--warm-gray);
+    max-width: 680px;
+    margin: 0 auto 3rem;
+    line-height: 1.75;
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  .stat-card {
+    background: white;
+    border-radius: 14px;
+    padding: 1.75rem;
+    text-align: center;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .stat-card.visible { opacity: 1; transform: translateY(0); }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--rust);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .stat-label { font-size: 0.82rem; color: var(--warm-gray); font-weight: 500; }
+  .testimonial-block {
+    background: var(--charcoal);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+  }
+  .testimonial-block blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: white;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .testimonial-block cite { color: var(--gold); font-size: 0.85rem; font-style: normal; font-weight: 600; }
+
+  /* STEPS */
+  .steps {
+    background: white;
+    padding: 5rem 2rem;
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto 2.5rem;
+  }
+  .step-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .step-card.visible { opacity: 1; transform: translateY(0); }
+  .step-num {
+    width: 56px; height: 56px;
+    background: var(--rust);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 auto 1.25rem;
+  }
+  .step-card h3 { font-size: 1.05rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.6rem; }
+  .step-card p { font-size: 0.9rem; color: var(--warm-gray); }
+  .steps-cta { text-align: center; }
+
+  /* SOCIAL PROOF */
+  .social-proof {
+    background: var(--section-bg);
+    padding: 5rem 2rem;
+  }
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .proof-card {
+    background: white;
+    border-radius: 14px;
+    padding: 2rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .proof-card.visible { opacity: 1; transform: translateY(0); }
+  .proof-stars { color: var(--gold); font-size: 1rem; margin-bottom: 0.75rem; }
+  .proof-card p { font-size: 0.92rem; color: var(--charcoal); line-height: 1.65; margin-bottom: 1rem; font-style: italic; }
+  .proof-card cite { font-size: 0.8rem; color: var(--warm-gray); font-style: normal; font-weight: 600; }
+  .proof-badge {
+    background: var(--charcoal);
+    color: white;
+    border-radius: 14px;
+    padding: 2rem;
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 0.5rem; text-align: center;
+  }
+  .proof-badge .big { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--gold); font-weight: 700; }
+  .proof-badge .label { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+
+  /* DONATE */
+  .donate-section {
+    background: var(--rust);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  .donate-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: white;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .donate-section p { color: rgba(255,255,255,0.8); font-size: 1rem; margin-bottom: 2.5rem; }
+  .amount-row {
+    display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .amount-btn {
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    color: white;
+    padding: 0.65rem 1.5rem;
+    border-radius: 100px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .amount-btn:hover, .amount-btn.active {
+    background: white;
+    color: var(--rust);
+    border-color: white;
+  }
+  .btn-white {
+    display: inline-block;
+    background: white;
+    color: var(--rust);
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+  .donate-meta { font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-top: 1.25rem; }
+
+  /* COMMUNITY TIERS */
+  .tiers {
+    background: var(--cream);
+    padding: 5rem 2rem;
+  }
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .tier-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2.25rem 1.75rem;
+    border: 2px solid transparent;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s, border-color 0.2s;
+  }
+  .tier-card.visible { opacity: 1; transform: translateY(0); }
+  .tier-card:hover { border-color: var(--rust); }
+  .tier-card.featured { border-color: var(--rust); }
+  .tier-badge {
+    display: inline-block;
+    background: var(--section-bg);
+    color: var(--warm-gray);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .tier-card.featured .tier-badge { background: var(--rust); color: white; }
+  .tier-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .tier-price sub { font-size: 0.9rem; font-family: 'DM Sans', sans-serif; color: var(--warm-gray); }
+  .tier-name { font-weight: 600; font-size: 1rem; color: var(--rust); margin-bottom: 1rem; }
+  .tier-perks { list-style: none; margin: 0; padding: 0; }
+  .tier-perks li { font-size: 0.88rem; color: var(--warm-gray); padding: 0.35rem 0; padding-left: 1.25rem; position: relative; }
+  .tier-perks li::before { content: '✓'; position: absolute; left: 0; color: var(--rust); font-weight: 700; }
+
+  /* FAQs */
+  .faqs {
+    background: white;
+    padding: 5rem 2rem;
+  }
+  .faq-list { max-width: 720px; margin: 0 auto; }
+  .faq-item {
+    border-bottom: 1px solid var(--sand);
+    padding: 1.4rem 0;
+    cursor: pointer;
+  }
+  .faq-q {
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 600; font-size: 0.98rem; color: var(--charcoal);
+    gap: 1rem;
+  }
+  .faq-icon { color: var(--rust); font-size: 1.25rem; flex-shrink: 0; transition: transform 0.2s; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+  .faq-item.open .faq-a { max-height: 200px; }
+  .faq-a p { padding-top: 0.75rem; font-size: 0.9rem; color: var(--warm-gray); line-height: 1.7; }
+
+  /* EMAIL OPT-IN */
+  .optin {
+    background: var(--charcoal);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  .optin h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+    color: white;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .optin p { color: rgba(255,255,255,0.65); font-size: 1rem; max-width: 520px; margin: 0 auto 1.75rem; }
+  .optin-form {
+    display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;
+    max-width: 480px; margin: 0 auto;
+  }
+  .optin-form input {
+    flex: 1; min-width: 220px;
+    padding: 0.85rem 1.25rem;
+    border-radius: 100px;
+    border: 2px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.07);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .optin-form input::placeholder { color: rgba(255,255,255,0.35); }
+  .optin-form input:focus { border-color: var(--rust); }
+  .optin-form button {
+    background: var(--rust);
+    color: white;
+    padding: 0.85rem 1.75rem;
+    border: none;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .optin-form button:hover { background: var(--rust-dark); transform: translateY(-1px); }
+  .optin-meta { font-size: 0.75rem; color: rgba(255,255,255,0.35); margin-top: 1rem; }
+
+  /* FOOTER */
+  footer {
+    background: #16120F;
+    color: rgba(255,255,255,0.5);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: white;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .footer-links { margin-bottom: 1.25rem; }
+  .footer-links a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.82rem; margin: 0 0.75rem; transition: color 0.2s; }
+  .footer-links a:hover { color: white; }
+  footer p { font-size: 0.78rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    header { padding: 0.75rem 1.25rem; }
+    nav a:not(.nav-cta) { display: none; }
+    .hero-stats { gap: 1.75rem; }
+    .donate-section, .tiers, .why-us, .pain, .steps, .faqs, .social-proof, .optin { padding: 4rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <div class="logo-icon">🐾</div>
+    <div class="logo-text">
+      Oklahoma Humane Society
+      <span>Oklahoma's Largest Animal Nonprofit</span>
+    </div>
+  </a>
+  <nav>
+    <a href="#why-us">Our Work</a>
+    <a href="#tiers">Join the Pack</a>
+    <a href="#faqs">FAQs</a>
+    <a href="https://okhumane.org/donate/" class="nav-cta" target="_blank">Give Monthly</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Oklahoma's Largest Animal Nonprofit – 100% Donor Funded</div>
+    <h1>Every Dog and Cat in Oklahoma Deserves a <em>Fighting Chance</em></h1>
+    <p class="hero-sub">Join 5,000+ animals we help find forever homes each year. Your monthly gift keeps the lifesaving going, 365 days a year.</p>
+    <a href="#donate" class="btn-primary">Give Monthly Today</a>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>25,000+</strong><span>Animals Impacted in 2023</span></div>
+      <div class="hero-stat"><strong>14,111</strong><span>Spay/Neuter Surgeries in 2023</span></div>
+      <div class="hero-stat"><strong>95%</strong><span>Charity Navigator Score</span></div>
+      <div class="hero-stat"><strong>2007</strong><span>Founded in OKC</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VSL -->
+<div class="vsl-wrap">
+  <div class="vsl-box">
+    <div class="vsl-placeholder">
+      <div class="play-btn">▶</div>
+      <p>[VIDEO PLACEHOLDER – Insert your VSL here]</p>
+    </div>
+  </div>
+</div>
+
+<!-- PAIN -->
+<section class="pain">
+  <div class="section-label">The Problem</div>
+  <h2>Oklahoma's animals are counting on you. Right now.</h2>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-icon">😔</div>
+      <h3>You want to help but don't know where to start</h3>
+      <p>The animal welfare crisis feels massive. Hundreds of dogs and cats enter shelters every week across Oklahoma.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">🐕</div>
+      <h3>Puppies and kittens too young to survive alone</h3>
+      <p>Neonates under 6 weeks old have nowhere to go. Without intervention, they don't make it. Period.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">🗺️</div>
+      <h3>Rural Oklahoma communities left behind</h3>
+      <p>Countless animals in small towns have zero access to affordable vet care or rescue services.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">💔</div>
+      <h3>Shelter euthanasia is still happening</h3>
+      <p>Before OK Humane's work, the city shelter's live release rate was just 25%. Animals paid the price.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us" id="why-us">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">The Solution</div>
+      <h2>We're Oklahoma's front line for animals who have no one else</h2>
+    </div>
+    <p class="mission-text">
+      The Oklahoma Humane Society is the state's largest animal nonprofit and is entirely donor-funded and foster-based. Founded in 2007 in Oklahoma City, we run the programs that move the needle on euthanasia, overpopulation, and access to care across the entire state.
+    </p>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">5,000+</div><div class="stat-label">Animals placed in forever homes each year</div></div>
+      <div class="stat-card"><div class="stat-num">25K+</div><div class="stat-label">Animals impacted by programs in 2023</div></div>
+      <div class="stat-card"><div class="stat-num">14,111</div><div class="stat-label">Spay/neuter surgeries performed in 2023</div></div>
+      <div class="stat-card"><div class="stat-num">726</div><div class="stat-label">Foster homes opened their doors in 2023</div></div>
+    </div>
+    <div class="testimonial-block">
+      <blockquote>"OK Humane has been voted Best Place to Volunteer in OKC for more than 5 consecutive years. The community doesn't just support us, they show up for us."</blockquote>
+      <cite>Oklahoma Humane Society – Community Recognition</cite>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">How It Works</div>
+      <h2>Three simple steps to save a life every month</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Choose your monthly amount</h3>
+        <p>Pick a giving level that works for you. Even $15 a month fuels vaccinations, foster placements, and lifesaving surgeries.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Join the OK Humane Pack</h3>
+        <p>You become part of our family of monthly donors powering every program we run, from neonate nurseries to rural clinics.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Watch your impact unfold</h3>
+        <p>We send you real impact updates each month: animals saved, surgeries performed, and the stories behind each rescue.</p>
+      </div>
+    </div>
+    <div class="steps-cta">
+      <a href="#donate" class="btn-primary">Start My Monthly Gift</a>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="social-proof">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">What People Are Saying</div>
+      <h2>Oklahoma shows up for its animals</h2>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-stars">★★★★★</div>
+        <p>"I've volunteered and donated to OK Humane for years. There is no other organization in Oklahoma doing this level of work for animals. They are the real deal."</p>
+        <cite>Oklahoma City Donor</cite>
+      </div>
+      <div class="proof-card">
+        <div class="proof-stars">★★★★★</div>
+        <p>"We adopted our dog through OK Humane and the experience was incredible. The staff and fosters clearly love every single animal in their care."</p>
+        <cite>OKC Adopter</cite>
+      </div>
+      <div class="proof-badge">
+        <div class="big">Four-Star</div>
+        <div class="label">Charity Navigator Rating</div>
+        <div style="font-size:0.78rem;color:rgba(255,255,255,0.45);margin-top:0.5rem;">95% Overall Score</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-stars">★★★★★</div>
+        <p>"I started with a small monthly gift and couldn't believe the update I got the very next month. Real animals, real names, real stories. That's what keeps me giving."</p>
+        <cite>Monthly Donor</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE FORM -->
+<section class="donate-section" id="donate">
+  <h2>Your monthly gift saves lives starting today</h2>
+  <p>Choose an amount below, then click to complete your gift securely.</p>
+  <div class="amount-row">
+    <button class="amount-btn" onclick="setAmount(this)">$15/mo</button>
+    <button class="amount-btn active" onclick="setAmount(this)">$25/mo</button>
+    <button class="amount-btn" onclick="setAmount(this)">$50/mo</button>
+    <button class="amount-btn" onclick="setAmount(this)">$100/mo</button>
+  </div>
+  <a href="https://okhumane.org/donate/" target="_blank" class="btn-white">Join the OK Humane Pack →</a>
+  <div class="donate-meta">Tax-deductible · Secure checkout · Cancel anytime · EIN: 20-8446621</div>
+</section>
+
+<!-- COMMUNITY TIERS -->
+<section class="tiers" id="tiers">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">The OK Humane Pack</div>
+      <h2>Pick your level. Every tier makes a real difference.</h2>
+    </div>
+    <div class="tiers-grid">
+      <div class="tier-card">
+        <div class="tier-badge">Entry Level</div>
+        <div class="tier-price">$15<sub>/month</sub></div>
+        <div class="tier-name">Pack Friend</div>
+        <ul class="tier-perks">
+          <li>Monthly impact email with real animal stories</li>
+          <li>Name on our digital donor wall</li>
+          <li>Access to our private donor community group</li>
+          <li>Warm thank-you note from our team</li>
+        </ul>
+      </div>
+      <div class="tier-card featured">
+        <div class="tier-badge">Most Popular</div>
+        <div class="tier-price">$50<sub>/month</sub></div>
+        <div class="tier-name">Pack Guardian</div>
+        <ul class="tier-perks">
+          <li>Everything in Pack Friend</li>
+          <li>Quarterly photo of an animal your gift helped</li>
+          <li>Behind-the-scenes updates and shelter news</li>
+          <li>Early access to our annual impact report</li>
+        </ul>
+      </div>
+      <div class="tier-card">
+        <div class="tier-badge">Champion Level</div>
+        <div class="tier-price">$100<sub>/month</sub></div>
+        <div class="tier-name">Pack Champion</div>
+        <ul class="tier-perks">
+          <li>Everything in Pack Guardian</li>
+          <li>Personalized birthday acknowledgment</li>
+          <li>OK Humane branded keepsake mailed annually</li>
+          <li>Personal outreach from our CEO, Mark Eby</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQs -->
+<section class="faqs">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Questions</div>
+      <h2>Everything you want to know before you give</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">How is my monthly donation used? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Your gift funds our core programs: adoptions, the spay/neuter clinic, the neonate nursery, animal advocacy, and our statewide initiative serving rural Oklahoma. OK Humane receives no government funding, so every dollar from donors like you goes directly to animals in need.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Is my donation tax-deductible? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Yes. Oklahoma Humane Society is a registered 501(c)(3) nonprofit. Our Federal Tax ID is 20-8446621. You will receive a donation receipt for your records.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Can I cancel my monthly gift at any time? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Absolutely. You can cancel, pause, or adjust your monthly gift at any time with no hassle and no penalty. Just contact us at (405) 286-1229 or donate@okhumane.org.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">How is OK Humane rated by independent charity watchdogs? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>OK Humane has earned a Four-Star rating from Charity Navigator with an overall score of 95%, placing it among the top-rated animal welfare organizations in the country.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">What does OK Humane do differently from the city shelter? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>We are a completely separate, independent nonprofit. We partner with OKC Animal Welfare to pull dogs and cats at risk of euthanasia and place them into foster homes while we find them permanent families. We also run our own programs the shelter cannot, like the Neonate Nursery and Statewide Initiative.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Will I see what my specific donation is doing? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Yes. Monthly donors receive regular impact updates with real stories and real numbers. We believe in full transparency about how your money is being used. You will never be left wondering.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Does OK Humane serve animals outside Oklahoma City? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Yes. Our Statewide Initiative, launched in 2019, brings our mobile surgical unit and veterinary services to underserved communities across Oklahoma. We travel up to 2.5 hours from OKC to partner with local rescue groups and shelters in rural areas.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">What if I want to give a larger one-time gift instead? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>We welcome one-time gifts of any size! You can also explore legacy giving options like bequests, donor-advised funds, IRA charitable rollovers, and even cryptocurrency donations. Visit okhumane.org/legacy-giving for more information.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Can I volunteer instead of or in addition to donating? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>We would love that! OK Humane has been voted "Best Place to Volunteer" in Oklahoma City for more than 5 consecutive years. Fostering is one of the highest-impact ways to help. Visit okhumane.org to learn about all our volunteer opportunities.</p></div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">How do I know OK Humane is trustworthy with my money? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>OK Humane has operated since 2007, is fully audited, publicly discloses its Form 990, and holds a Four-Star Charity Navigator rating. We receive no government funding, which means your donation is our entire operating budget. We take that responsibility seriously.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPT-IN -->
+<section class="optin">
+  <h2>Stay close to the animals you help save</h2>
+  <p>Get monthly stories, rescue updates, and behind-the-scenes moments from our team. No fluff. Just the real stuff.</p>
+  <form class="optin-form" onsubmit="return false;">
+    <input type="email" placeholder="Your email address">
+    <button type="submit">Stay in the Loop</button>
+  </form>
+  <div class="optin-meta">Unsubscribe anytime. We will never share your information.</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Oklahoma Humane Society</div>
+  <div class="footer-links">
+    <a href="https://okhumane.org" target="_blank">Website</a>
+    <a href="https://okhumane.org/donate/" target="_blank">Donate</a>
+    <a href="https://okhumane.org/programs/" target="_blank">Programs</a>
+    <a href="https://okhumane.org/about-ok-humane/" target="_blank">About</a>
+  </div>
+  <p>7500 N. Western Ave., Oklahoma City, OK 73116 · (405) 286-1229 · EIN: 20-8446621</p>
+  <p style="margin-top:0.5rem;">© 2024 Oklahoma Humane Society · 501(c)(3) · All donations are tax-deductible</p>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.pain-card, .stat-card, .step-card, .proof-card, .tier-card').forEach(el => {
+    observer.observe(el);
+  });
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    el.classList.toggle('open');
+  }
+
+  // Amount buttons
+  function setAmount(btn) {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
